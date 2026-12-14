@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'foodMenu.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -30,13 +32,13 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int number = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      number++;
-    });
-  }
+  List<foodMenu> menu = [
+    foodMenu("กระเพราไก่", "50บาท"),
+    foodMenu("กระเพราหมู", "50บาท"),
+    foodMenu("กระเพราหมึก", "70บาท"),
+    foodMenu("กระเพรากุ้ง", "70บาท"),
+    foodMenu("กระเพราหมูกรอบ", "60บาท"),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -47,45 +49,22 @@ class _MyHomePageState extends State<MyHomePage> {
       ),
       body: Center(
         child: ListView.builder(
-          itemCount: 10,
+          itemCount: menu.length,
           itemBuilder: (BuildContext context, int index) {
-            return ListTile(title: Text("เมนูที่ $index"));
+            foodMenu food = menu[index];
+            return ListTile(
+              title: Text(
+                "เมนูที่ ${index + 1}",
+                style: TextStyle(fontSize: 15),
+              ),
+              subtitle: Text(
+                food.name + "ราคา" + food.price,
+                style: TextStyle(fontSize: 15, color: Colors.blueAccent),
+              ),
+            );
           },
         ),
       ),
-      // floatingActionButton: FloatingActionButton(
-      // onPressed: _incrementCounter,
-      // tooltip: 'Increment',
-      // child: const Icon(Icons.add),
-      // ),
     );
-  }
-
-  List<Widget> getData(int countList) {
-    List<Widget> data = [];
-    ///////////////////////////////
-    data.add(
-      const Text(
-        'List กดปุ่มจำนวนกี่ครั้งแล้ว',
-        style: TextStyle(fontSize: 30, color: Colors.red),
-      ),
-    );
-    data.add(
-      Text('$number', style: const TextStyle(fontSize: 40, color: Colors.red)),
-    );
-    ///////////////////////////////////
-    for (int i = 1; i <= countList; i++) {
-      var menu = ListTile(
-        title: Text(
-          'เมนูที่ $i',
-          style: TextStyle(fontSize: 30, color: Colors.red),
-        ),
-        subtitle: Text("หัวข้อย่อย"),
-      );
-
-      data.add(menu);
-    }
-
-    return data;
   }
 }
