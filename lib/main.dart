@@ -45,12 +45,19 @@ class _MyHomePageState extends State<MyHomePage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Text(widget.title),
       ),
-      body: Center(child: ListView(children: getData(number))),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
+      body: Center(
+        child: ListView.builder(
+          itemCount: 10,
+          itemBuilder: (BuildContext context, int index) {
+            return ListTile(title: Text("เมนูที่ $index"));
+          },
+        ),
       ),
+      // floatingActionButton: FloatingActionButton(
+      // onPressed: _incrementCounter,
+      // tooltip: 'Increment',
+      // child: const Icon(Icons.add),
+      // ),
     );
   }
 
@@ -68,7 +75,15 @@ class _MyHomePageState extends State<MyHomePage> {
     );
     ///////////////////////////////////
     for (int i = 1; i <= countList; i++) {
-      data.add(Text('เพิ่มข้อมูล จาก For รอบที่ + $i'));
+      var menu = ListTile(
+        title: Text(
+          'เมนูที่ $i',
+          style: TextStyle(fontSize: 30, color: Colors.red),
+        ),
+        subtitle: Text("หัวข้อย่อย"),
+      );
+
+      data.add(menu);
     }
 
     return data;
