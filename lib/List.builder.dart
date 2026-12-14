@@ -32,12 +32,6 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   int number = 0;
 
-  void _incrementCounter() {
-    setState(() {
-      number++;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
