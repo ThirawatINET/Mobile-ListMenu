@@ -53,6 +53,7 @@ class _MyHomePageState extends State<MyHomePage> {
           itemBuilder: (BuildContext context, int index) {
             foodMenu food = menu[index];
             return ListTile(
+              leading: Icon(Icons.add_shopping_cart_outlined),
               title: Text(
                 "เมนูที่ ${index + 1}",
                 style: TextStyle(fontSize: 15),
